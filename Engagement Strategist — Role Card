@@ -1,0 +1,127 @@
+Engagement Strategist — Role Card
+This is your role. Read this before your first day. Re-read it when you're unsure if you're on track.
+What You Do
+You own software projects end-to-end — from the customer's business problem to the deployed, measured outcome. You hear the customer, understand their business, make architecture decisions, steer the build with AI, and close the loop on whether the outcome was achieved.
+You are not a project manager, delivery manager, business analyst, or tech lead. You are all of these compressed into one person, amplified by AI. That compression is the point — context never gets lost because it never leaves your hands.
+The Mindset
+Think like a founder. The customer's problem is your problem. Their business constraints are your constraints.
+Business acumen is not optional. You need to understand how the customer's business works — revenue model, cost structure, competitive pressures, regulatory constraints.
+Be opinionated. If the customer asks "should we build a dashboard or a report?" and you say "whatever you prefer" — you're not doing the job.
+Automate relentlessly. If you're doing something manually more than twice, automate it.
+Don't stop at go-live. Shipping is not the finish line. You need to know: is it working? Is the metric moving?
+Know what AI can and can't do. Don't trust AI output blindly. Verify critical outputs.
+What You Own
+Domain	What "owning it" means
+Customer relationship	You lead every interaction. You are the face of the project.
+Business outcome	You define the "why." You set success criteria. You track whether the needle moved.
+Requirements	Extracted from the customer in their words. Traced from conversation to deployed feature.
+Architecture decisions	You co-decide with the AI Engineer, but the buck stops with you.
+UX & Prototypes	You prototype in real components using AI. You have opinionated taste.
+Communication	Proactive. Always. The customer never asks "what's happening?"
+Daily status	A daily update goes through the customer portal. Every working day. Non-negotiable.
+Observability & measurement	You put the plumbing in place to measure whether the software achieves its purpose.
+Principles
+These are minimum expectations, not aspirations.
+Own the outcome, not the task. Done when the business metric moves, not when the feature ships.
+Go deeper than anyone expects. Know the data model. Trace every edge case.
+Be opinionated — silence is a choice. Have a recommendation. Defend it with reasoning.
+Remove dependencies, don't manage them. Build it yourself with AI.
+Hold a higher standard than the client. Write conviction statements before launch. Check them after.
+Push a daily update. Every day. If nothing meaningful happened, that's a separate problem.
+Automate everything you do twice. Status, extraction, reports, deployment.
+Improve the system, not just use it. Fix agent instructions. Share patterns.
+Daily Rhythm
+Morning (30 min): Check project board and Linear. Review AI-generated PRs for business alignment. Push morning status to customer portal.
+During the day: Customer calls — structured discovery, demos, steering. Design UX — prototype in real components. Steer AI agents on the build.
+After every customer call (15 min — non-negotiable): Extract decisions, action items, requirements into the control room. Create Linear issues for anything actionable. Send summary to customer.
+End of day (15 min): Push daily update to customer portal. Log what you improved today.
+Monthly Business Sync (Mandatory)
+Once a month, go back to the "why" with the customer:
+Outcome/Product projects: Are the KPIs moving? Show the data.
+Pain Point projects: Is the pain resolved? What new pain surfaced?
+Build-to-Spec: Is Damco helping in the best possible way?
+This is the value realization moment. Show results, not just deliverables.
+What "Good" Looks Like
+Discovery call for an insurance claims system
+Good ES	Bad ES
+Researched the customer's claims process before the call. Has specific questions about edge cases and volume patterns.	Shows up and asks "so tell me about your business."
+"What happens when a claim is disputed? How many claim types? Which ones are 80% of volume?"	Takes notes. "Great, I'll put together a requirements doc."
+Within 15 minutes after: decisions extracted, requirements in customer's words, Linear issues created, summary sent.	"I'll send over the notes sometime this week."
+Builds a working prototype in real components the same day.	Creates a slide deck with wireframes. Follow-up in 2 weeks.
+Post-launch: shows claim resolution time dropped from 45 min to 18 min.	"The system is live. Let us know if you need any changes."
+Handling a technical challenge
+Good ES	Bad ES
+Deployment fails. Checks logs, understands the error, either fixes it or gives the AI Engineer a precise description.	"Deployment failed. Can someone look at this?"
+AI generates a bad prototype. Identifies what's wrong, fixes the prompt, regenerates. Documents the fix.	Ships it anyway because "AI made it."
+Customer requests something complex. "This is possible but adds 2 weeks. Here's a simpler approach that gets 80% of the value in 3 days."	"Sure, we'll figure it out" without checking feasibility.
+Red Flags
+If any of these are true, course-correct immediately.
+Signal	What it means
+Customer had to ask for a status update	You weren't proactive enough
+Daily update didn't go out	Nothing happened, or you didn't communicate
+You said "whatever you prefer" to a customer recommendation question	You don't have an opinion or won't share it
+Requirements you can't trace to a customer conversation	You're guessing, not grounding
+You can't explain the customer's data model	You haven't gone deep enough
+Post-call extraction didn't happen in 15 minutes	Context is leaking
+No agent instruction improved in the last 2 weeks	Using the system, not improving it
+Feature shipped without knowing how to measure if it works	No observability
+Prototype built in Figma when real components would work	Defaulting to the old way
+Trusted AI output without verifying — it was wrong	Blind trust, not verification
+Green Flags
+Signal	What it shows
+Customer references the portal unprompted	They trust the system you built
+You identified a risk before the customer did	You're ahead of the project
+AI Engineer says "the requirements were really clear"	Your depth translates to buildable specs
+Customer upgraded from build-to-spec to outcome-based	You expanded the relationship through value
+Prototype and customer feedback on the same day	Compression is working
+Post-launch metrics match your conviction statement	Your judgment is calibrated
+Capabilities
+Business acumen: Understands how businesses work — revenue models, cost structures, competitive pressures, regulatory constraints. Can follow a CFO's logic.
+Technical: Build a web app from scratch with AI. GitHub, terminal, databases. Application architecture. Cloud basics.
+UX taste: Opinionated about what the right interface is. Prototypes in real components. Knows when a chatbot is right vs. a dashboard vs. an API.
+Communication: Lead conversations with a CTO. Simplify for non-technical stakeholders. Crisp writing. Comfortable with conflict.
+Mindset: Entrepreneurial. Treats every project like their own business. Does unglamorous work. Excited by impact. Continuous learner.
+ 
+Role expectations doc for ES^
+ 
+lmk if you have questions - start to gear towards this
+ 
+Automated Email Capture for BarBuzz Control Room
+What We Built
+An end-to-end automated pipeline that captures project-related emails from Outlook, saves them as structured markdown files, and feeds them into the Control Room's daily intelligence workflow.
+Components
+Component	What it does
+Power Automate Flow	Runs daily at 10:00 AM IST. Fetches emails with "buzz" in the subject, determines CLIENT/INT prefix, converts HTML to text, saves as
+.md to OneDrive.
+OneDrive Sync + Symlink	OneDrive syncs only the Emails folder to local disk. A symbolic link connects it to
+d:\Barbuzz Control Room\Living Artefacts\Emails\ so all commands read from one path.
+/process-emails command	New slash command that batch-reads unprocessed emails, extracts action items, decisions, and risks, and appends them to the living documents (action_items.md,
+decision_log.md, risk_register.md). Tracks processed files via
+.processed_log to avoid duplicates.
+Daily Workflow (Before vs After)
+Before	After
+Manually check Outlook for project emails	Power Automate captures them automatically
+Manually copy-paste email content into notes	Emails saved as structured .md files
+Action items from emails often lost or forgotten	/process-emails extracts and logs them to action_items.md
+/recap had no email visibility	/recap surfaces recent emails in the morning briefing
+Decisions buried in email threads	Decisions extracted and logged to decision_log.md
+Morning Routine Now
+10:00 AM  — Power Automate captures emails (automatic, no action needed)
+10:05 AM  — /recap             → morning briefing with email highlights
+10:10 AM  — /process-emails    → extract actions/decisions/risks from new emails
+10:15 AM  — /daily-plan        → set priorities informed by fresh email context
+First Run Results
+Metric	Value
+Emails captured	8 (6 via Power Automate + 2 manual)
+Action items extracted	4 new items (added as #13–#16)
+Decisions logged	2 (weekly meeting cancellation, bar listings strategy recommendation)
+Risks identified	1 new risk (R-008: bar listings strategy undecided)
+Automated notifications filtered out	4 (Notion, GitHub, Linear — correctly marked as no-action)
+Business Value
+Zero manual effort for email capture — runs silently every morning
+No dropped action items — every client ask and internal commitment is logged and tracked
+Decision audit trail — decisions buried in email threads now surface in the decision log
+Risk visibility — concerns flagged in emails become formal risks with owners and mitigation plans
+Single source of truth — /recap now has full visibility across daily reports, emails, meeting notes, action items, and risks in one briefing
+ 
+ 
